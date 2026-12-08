@@ -134,6 +134,50 @@ input:disabled,textarea:disabled{opacity:.45;cursor:not-allowed}
 .row{display:grid;gap:19px;grid-template-columns:1fr 1fr}
 @media(max-width:620px){.row{grid-template-columns:1fr}}
 
+/* filas de regalo dinámicas */
+.fieldnote{font-size:.81rem;color:var(--ink-faint);margin:-3px 0 12px;line-height:1.5}
+.gift-row{
+  background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.09);border-radius:14px;
+  padding:14px 15px 15px;margin-bottom:11px;position:relative;
+  animation:pop .22s ease-out;
+}
+@keyframes pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.gift-row-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.gift-num{
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);
+}
+.rm{
+  background:transparent;color:var(--ink-faint);font-size:1.05rem;line-height:1;
+  padding:3px 7px;border-radius:7px;
+}
+.rm:hover{background:rgba(248,113,113,.13);color:#fca5a5}
+.gift-row textarea{min-height:62px;font-size:.93rem}
+.gift-row-grid{display:grid;gap:9px;grid-template-columns:1.7fr 1fr;margin-top:9px}
+@media(max-width:560px){.gift-row-grid{grid-template-columns:1fr}}
+.gift-row-grid input{padding:10px 13px;font-size:.88rem}
+.gift-row-grid .money input{padding-left:30px}
+.gift-row-grid .money span.cur{font-size:.88rem;left:13px}
+.btn-add{
+  width:100%;background:transparent;border:1px dashed rgba(212,175,55,.38);color:var(--gold-soft);
+  font-weight:600;font-size:.87rem;padding:12px;border-radius:12px;margin-top:3px;
+}
+.btn-add:hover{background:rgba(212,175,55,.07);border-color:var(--gold);border-style:solid}
+
+/* lista de opciones dentro de cada tarjeta */
+ol.opts{list-style:none;counter-reset:o;display:flex;flex-direction:column;gap:9px}
+ol.opts li{
+  counter-increment:o;position:relative;padding-left:25px;
+  font-size:.89rem;color:var(--ink);line-height:1.5;word-break:break-word;
+}
+ol.opts li::before{
+  content:counter(o);position:absolute;left:0;top:1px;
+  width:18px;height:18px;border-radius:6px;display:grid;place-items:center;
+  background:rgba(212,175,55,.14);border:1px solid var(--gold-dim);
+  font-size:.64rem;font-weight:700;color:var(--gold-soft);
+}
+.ometa{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:3px}
+.ometa .price{font-size:.86rem}
+
 button{font-family:inherit;cursor:pointer;border:none;transition:transform .14s,box-shadow .18s,opacity .18s}
 button:active{transform:translateY(1px)}
 .btn{
@@ -204,16 +248,17 @@ button:active{transform:translateY(1px)}
 .who i{font-style:normal;font-size:.71rem;color:var(--ink-faint)}
 .gift-body{font-size:.89rem;color:var(--ink);line-height:1.5;word-break:break-word}
 .gift-note{font-size:.78rem;color:var(--ink-dim);line-height:1.45;padding-left:11px;border-left:2px solid var(--gold-dim)}
-.gift-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
 .price{
   font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--gold-soft);
   font-variant-numeric:tabular-nums;
 }
-.gift-foot a{
-  font-size:.76rem;color:var(--ink-dim);text-decoration:none;display:inline-flex;align-items:center;gap:5px;
-  border-bottom:1px dashed rgba(159,178,205,.4);padding-bottom:1px;
+.ometa a{
+  font-size:.77rem;color:var(--ink-dim);text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  border-bottom:1px dashed rgba(159,178,205,.38);padding-bottom:1px;
 }
-.gift-foot a:hover{color:var(--gold-soft);border-color:var(--gold)}
+.ometa a:hover{color:var(--gold-soft);border-color:var(--gold)}
 .empty{text-align:center;padding:46px 20px;color:var(--ink-faint)}
 .empty .big{font-size:2.1rem;display:block;margin-bottom:11px;opacity:.65}
 .empty p{font-size:.88rem}
@@ -260,20 +305,20 @@ footer .share{margin-bottom:26px}
       <div class="unit"><b id="cd-m">—</b><span>Min</span></div>
       <div class="unit"><b id="cd-s">—</b><span>Seg</span></div>
     </div>
-    <p class="deadline-note" id="deadlineNote">Cierra el <strong>martes 15 de diciembre, 11:59 pm</strong></p>
+    <p class="deadline-note" id="deadlineNote">Cierra el <strong>viernes 11 de diciembre, 11:59 pm</strong></p>
 
     <div class="rules">
       <div class="rule">
         <div class="ic">💰</div>
-        <div><h3>Mínimo $200 MXN</h3><p>El regalo que pidas debe costar al menos doscientos pesos. Puedes pedir algo más caro si quieres.</p></div>
+        <div><h3>Mínimo $200 MXN</h3><p>Cada opción que pidas debe costar al menos doscientos pesos. Anotar el precio es opcional.</p></div>
       </div>
       <div class="rule">
         <div class="ic">📅</div>
-        <div><h3>Hasta el martes</h3><p>Después de la fecha límite el formulario se cierra y la lista queda fija.</p></div>
+        <div><h3>Hasta el viernes</h3><p>Después de la fecha límite el formulario se cierra y la lista queda fija.</p></div>
       </div>
       <div class="rule">
         <div class="ic">👀</div>
-        <div><h3>Lista abierta</h3><p>Todos pueden ver lo que pidió cada quien. Revísala antes de registrar el tuyo.</p></div>
+        <div><h3>Varias opciones</h3><p>Pon las ideas que quieras, con su link. La lista es pública: revísala antes de registrar la tuya.</p></div>
       </div>
     </div>
   </div>
@@ -288,7 +333,7 @@ footer .share{margin-bottom:26px}
       </div>
 
       <div class="card-head"><h2>Registra tu regalo</h2></div>
-      <p class="sub">Sé específico: mientras más claro seas, más fácil le haces la vida a quien te regale. Si ya te registraste y quieres cambiar algo, usa el mismo nombre y se actualizará.</p>
+      <p class="sub">Sé específico y da varias opciones. Si ya te registraste y quieres cambiar algo, entra con el mismo nombre y se actualizará.</p>
 
       <form id="form" novalidate>
         <div class="field">
@@ -298,31 +343,17 @@ footer .share{margin-bottom:26px}
         </div>
 
         <div class="field">
-          <label for="regalo">¿Qué regalo te gustaría? <span class="req">*</span></label>
-          <textarea id="regalo" name="regalo" placeholder="Ej. Una Biblia de bolsillo Latinoamericana, o unos audífonos inalámbricos" maxlength="280" required></textarea>
-          <div class="hint" id="h-regalo"></div>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label for="valor">Valor aproximado <span class="req">*</span></label>
-            <div class="money">
-              <span class="cur">$</span>
-              <input type="number" id="valor" name="valor" placeholder="200" min="200" max="100000" step="10" inputmode="numeric" required>
-            </div>
-            <div class="hint" id="h-valor">Mínimo $200 MXN</div>
-          </div>
-          <div class="field">
-            <label for="link">Link de referencia <span class="opt">(opcional)</span></label>
-            <input type="url" id="link" name="link" placeholder="https://..." inputmode="url" maxlength="400">
-            <div class="hint">Un link de Amazon, Mercado Libre, etc. ayuda mucho.</div>
-          </div>
+          <label>Tus ideas de regalo <span class="req">*</span></label>
+          <p class="fieldnote">Pon todas las opciones que quieras. Mientras más des, más fácil le haces la vida a quien te toque regalarte — y el link ahorra que anden adivinando.</p>
+          <div id="regalos"></div>
+          <button type="button" class="btn-add" id="addBtn">+ Agregar otra opción</button>
+          <div class="hint" id="h-regalos"></div>
         </div>
 
         <div class="field">
-          <label for="notas">Detalles útiles <span class="opt">(opcional)</span></label>
-          <input type="text" id="notas" name="notas" placeholder="Talla, color, sabor, edición…" maxlength="160">
-          <div class="hint">Talla M, color azul, sin nuez… lo que haga falta para no fallarle.</div>
+          <label for="notas">Algo más que deban saber <span class="opt">(opcional)</span></label>
+          <input type="text" id="notas" name="notas" placeholder="Talla M, sin nuez, cualquiera de las tres me encanta…" maxlength="160">
+          <div class="hint">Tallas, colores, alergias, o cuál opción te ilusiona más.</div>
         </div>
 
         <button type="submit" class="btn" id="submitBtn">
@@ -378,15 +409,16 @@ const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzF4VNtBKR3AOdzV2nK9gWdNUp__GT7FMmnHHMh9e972SVhJO4t5Nov7HDv6-vswyYyXw/exec',
 
   // Fecha y hora de cierre. -05:00 = hora de Cancún (no cambia con horario de verano).
-  DEADLINE: '2026-12-16T23:59:59-05:00',
-  DEADLINE_LABEL: 'martes 15 de diciembre, 11:59 pm',
+  DEADLINE: '2026-12-11T23:59:59-05:00',
+  DEADLINE_LABEL: 'viernes 11 de diciembre, 11:59 pm',
 
-  MONTO_MINIMO: 200
+  MONTO_MINIMO: 200,   // solo se valida cuando sí escriben un precio
+  MAX_OPCIONES: 20     // tope técnico anti-spam; nadie debería acercarse
 };
 /* ============================================================ */
 
 const DEMO = !CONFIG.SCRIPT_URL;
-const DEMO_KEY = 'mc_intercambio_demo_v1';
+const DEMO_KEY = 'mc_intercambio_demo_v2';
 const $ = (id) => document.getElementById(id);
 let ITEMS = [];
 let CLOSED = false;
@@ -416,8 +448,18 @@ const initials = (s) => {
 
 const safeUrl = (u) => {
   if (!u) return '';
-  const t = u.trim();
+  const t = String(u).trim();
   return /^https?:\/\//i.test(t) ? t : '';
+};
+
+const hostOf = (u) => {
+  try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'ver link'; }
+};
+
+const stamp = () => {
+  const d = new Date(), z = (n) => String(n).padStart(2, '0');
+  return z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear() +
+         ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
 };
 
 /* ---------- almacén demo ---------- */
@@ -427,9 +469,19 @@ function demoRead() {
     if (raw) return JSON.parse(raw);
   } catch (e) { /* localStorage bloqueado */ }
   const seed = [
-    { nombre: 'Vanessa Puc', regalo: 'Una taza térmica para el café de la mañana', valor: 320, link: '', notas: 'De preferencia color blanco o negro', fecha: '06/12/2026 19:40' },
-    { nombre: 'Yaír Santos', regalo: 'Un rosario de madera de olivo', valor: 250, link: '', notas: '', fecha: '06/12/2026 21:15' },
-    { nombre: 'Dayana Santos', regalo: 'Audífonos inalámbricos o una libreta bonita de pasta dura', valor: 400, link: '', notas: 'La libreta, de rayas', fecha: '07/12/2026 10:02' }
+    { nombre: 'Vanessa Puc', fecha: '06/12/2026 19:40', notas: 'De preferencia en blanco o negro',
+      regalos: [
+        { regalo: 'Una taza térmica para el café de la mañana', link: '', precio: 320 },
+        { regalo: 'Un set de plumas de gel de colores', link: '', precio: 0 }
+      ] },
+    { nombre: 'Yaír Santos', fecha: '06/12/2026 21:15', notas: '',
+      regalos: [{ regalo: 'Un rosario de madera de olivo', link: '', precio: 250 }] },
+    { nombre: 'Dayana Santos', fecha: '07/12/2026 10:02', notas: 'La libreta, de rayas',
+      regalos: [
+        { regalo: 'Audífonos inalámbricos', link: '', precio: 400 },
+        { regalo: 'Una libreta bonita de pasta dura', link: '', precio: 0 },
+        { regalo: 'Una vela aromática grande', link: '', precio: 230 }
+      ] }
   ];
   try { localStorage.setItem(DEMO_KEY, JSON.stringify(seed)); } catch (e) {}
   return seed;
@@ -438,15 +490,7 @@ function demoRead() {
 function demoSave(p) {
   const list = demoRead();
   const i = list.findIndex(x => norm(x.nombre) === norm(p.nombre));
-  const row = {
-    nombre: p.nombre, regalo: p.regalo, valor: p.valor,
-    link: p.link || '', notas: p.notas || '',
-    fecha: (function () {
-      const d = new Date(), z = (n) => String(n).padStart(2, '0');
-      return z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear() +
-             ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
-    })()
-  };
+  const row = { nombre: p.nombre, notas: p.notas || '', regalos: p.regalos, fecha: stamp() };
   if (i >= 0) list[i] = row; else list.push(row);
   try { localStorage.setItem(DEMO_KEY, JSON.stringify(list)); } catch (e) {}
   return { ok: true, updated: i >= 0 };
@@ -476,6 +520,65 @@ async function apiSave(payload) {
   return d;
 }
 
+/* ---------- filas de regalo ---------- */
+function addRow(data, focus) {
+  const cont = $('regalos');
+  if (cont.children.length >= CONFIG.MAX_OPCIONES) {
+    return say('err', 'Ya son muchísimas opciones. Deja las que de verdad te laten.');
+  }
+  const d = data || {};
+  const row = document.createElement('div');
+  row.className = 'gift-row';
+  row.innerHTML =
+    '<div class="gift-row-head">' +
+      '<span class="gift-num">Opción</span>' +
+      '<button type="button" class="rm" title="Quitar esta opción" aria-label="Quitar esta opción">&#10005;</button>' +
+    '</div>' +
+    '<textarea class="g-desc" maxlength="280" placeholder="Ej. Una Biblia de bolsillo Latinoamericana"></textarea>' +
+    '<div class="gift-row-grid">' +
+      '<input type="url" class="g-link" inputmode="url" maxlength="400" placeholder="https://…  (link opcional)">' +
+      '<div class="money"><span class="cur">$</span>' +
+        '<input type="number" class="g-price" inputmode="numeric" min="' + CONFIG.MONTO_MINIMO + '" max="100000" step="10" placeholder="Precio (opcional)">' +
+      '</div>' +
+    '</div>';
+
+  row.querySelector('.g-desc').value  = d.regalo || '';
+  row.querySelector('.g-link').value  = d.link || '';
+  row.querySelector('.g-price').value = d.precio ? d.precio : '';
+  // ojo: los listeners pasan el Event como 1er argumento, así que checkRegalos
+  // se envuelve para que 'silencioso' no quede siempre truthy.
+  row.querySelector('.rm').addEventListener('click', () => { row.remove(); renumber(); checkRegalos(); });
+  row.querySelector('.g-desc').addEventListener('input', () => checkRegalos());
+  row.querySelector('.g-price').addEventListener('input', () => checkRegalos());
+  row.querySelector('.g-link').addEventListener('blur', () => checkRegalos());
+
+  cont.appendChild(row);
+  renumber();
+  if (focus) row.querySelector('.g-desc').focus();
+  return row;
+}
+
+function renumber() {
+  const rows = [...$('regalos').children];
+  rows.forEach((r, i) => {
+    r.querySelector('.gift-num').textContent = 'Opción ' + (i + 1);
+    r.querySelector('.rm').style.visibility = rows.length > 1 ? 'visible' : 'hidden';
+  });
+}
+
+function readRows() {
+  return [...$('regalos').children].map(r => ({
+    regalo: r.querySelector('.g-desc').value.trim(),
+    link:   r.querySelector('.g-link').value.trim(),
+    precio: r.querySelector('.g-price').value.trim()
+  }));
+}
+
+function resetRows() {
+  $('regalos').innerHTML = '';
+  addRow(null, false);
+}
+
 /* ---------- cuenta regresiva ---------- */
 const DEADLINE_MS = new Date(CONFIG.DEADLINE).getTime();
 
@@ -495,7 +598,8 @@ function setClosed() {
   $('closedBanner').classList.add('show');
   $('count').style.display = 'none';
   $('deadlineNote').innerHTML = '<strong>El registro cerró</strong> el ' + esc(CONFIG.DEADLINE_LABEL);
-  ['nombre', 'regalo', 'valor', 'link', 'notas', 'submitBtn'].forEach(id => { $(id).disabled = true; });
+  ['nombre', 'notas', 'submitBtn', 'addBtn'].forEach(id => { $(id).disabled = true; });
+  $('regalos').querySelectorAll('input,textarea,button').forEach(el => { el.disabled = true; });
   $('btnLabel').textContent = 'Registro cerrado';
 }
 
@@ -503,13 +607,14 @@ function setClosed() {
 function render() {
   const q = norm($('buscar').value);
   const grid = $('grid');
-  const rows = q
-    ? ITEMS.filter(x => norm(x.nombre).includes(q) || norm(x.regalo).includes(q))
-    : ITEMS;
+  const match = (x) => norm(x.nombre).includes(q) ||
+                       (x.regalos || []).some(g => norm(g.regalo).includes(q));
+  const rows = q ? ITEMS.filter(match) : ITEMS;
 
+  const total = ITEMS.reduce((n, x) => n + (x.regalos || []).length, 0);
   $('countBadge').textContent = ITEMS.length === 1
-    ? '1 regalo registrado'
-    : ITEMS.length + ' regalos registrados';
+    ? '1 persona · ' + total + (total === 1 ? ' idea' : ' ideas')
+    : ITEMS.length + ' personas · ' + total + ' ideas';
 
   if (!rows.length) {
     grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
@@ -521,18 +626,21 @@ function render() {
   }
 
   grid.innerHTML = rows.map(x => {
-    const url = safeUrl(x.link);
+    const opts = (x.regalos || []).map(g => {
+      const url = safeUrl(g.link);
+      const pre = Number(g.precio) > 0 ? '<span class="price">' + money(g.precio) + '</span>' : '';
+      const lnk = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(hostOf(url)) + ' &#8599;</a>' : '';
+      const meta = (pre || lnk) ? '<span class="ometa">' + pre + lnk + '</span>' : '';
+      return '<li>' + esc(g.regalo) + meta + '</li>';
+    }).join('');
+
     return '<article class="gift">' +
       '<div class="gift-top">' +
         '<div class="av" aria-hidden="true">' + esc(initials(x.nombre)) + '</div>' +
         '<div class="who"><b>' + esc(x.nombre) + '</b><i>' + esc(x.fecha || '') + '</i></div>' +
       '</div>' +
-      '<p class="gift-body">' + esc(x.regalo) + '</p>' +
+      '<ol class="opts">' + opts + '</ol>' +
       (x.notas ? '<p class="gift-note">' + esc(x.notas) + '</p>' : '') +
-      '<div class="gift-foot">' +
-        '<span class="price">' + money(x.valor) + '</span>' +
-        (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Ver referencia ↗</a>' : '') +
-      '</div>' +
     '</article>';
   }).join('');
 }
@@ -561,16 +669,6 @@ function say(kind, text) {
 function hideMsg() { $('msg').className = 'msg'; }
 
 /* ---------- validación en vivo ---------- */
-function checkValor() {
-  const v = parseFloat($('valor').value);
-  const h = $('h-valor');
-  if (!$('valor').value) { h.className = 'hint'; h.textContent = 'Mínimo $' + CONFIG.MONTO_MINIMO + ' MXN'; return false; }
-  if (isNaN(v)) { h.className = 'hint bad'; h.textContent = 'Escribe solo números.'; return false; }
-  if (v < CONFIG.MONTO_MINIMO) { h.className = 'hint bad'; h.textContent = 'Debe ser al menos $' + CONFIG.MONTO_MINIMO + ' MXN.'; return false; }
-  h.className = 'hint ok'; h.textContent = money(v) + ' — perfecto.';
-  return true;
-}
-
 function checkNombre() {
   const n = $('nombre').value.trim();
   const h = $('h-nombre');
@@ -581,18 +679,48 @@ function checkNombre() {
     return false;
   }
   const dup = ITEMS.find(x => norm(x.nombre) === norm(n));
-  if (dup) { h.className = 'hint ok'; h.textContent = 'Ya tienes un registro — al guardar lo actualizarás.'; }
-  else { h.className = 'hint ok'; h.textContent = '¡Listo!'; }
+  h.className = 'hint ok';
+  h.textContent = dup ? 'Ya tienes un registro — al guardar lo reemplazarás.' : '¡Listo!';
   return true;
 }
 
-function checkRegalo() {
-  const g = $('regalo').value.trim();
-  const h = $('h-regalo');
-  if (!g) { h.className = 'hint'; h.textContent = ''; return false; }
-  if (g.length < 4) { h.className = 'hint bad'; h.textContent = 'Describe un poco más tu regalo.'; return false; }
-  h.className = 'hint'; h.textContent = (280 - g.length) + ' caracteres disponibles';
-  return true;
+/** Devuelve las opciones válidas, o null si algo está mal (y escribe la pista). */
+function checkRegalos(silencioso) {
+  const h = $('h-regalos');
+  const rows = readRows();
+  const llenas = rows.filter(r => r.regalo.length > 0);
+
+  if (!llenas.length) {
+    h.className = 'hint';
+    h.textContent = 'Escribe al menos una idea de regalo.';
+    return null;
+  }
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i], n = i + 1;
+    if (!r.regalo) {
+      if (r.link || r.precio) { h.className = 'hint bad'; h.textContent = 'A la opción ' + n + ' le falta la descripción.'; return null; }
+      continue; // fila vacía del todo: se ignora
+    }
+    if (r.regalo.length < 4) { h.className = 'hint bad'; h.textContent = 'Describe un poco más la opción ' + n + '.'; return null; }
+    if (r.link && !safeUrl(r.link)) { h.className = 'hint bad'; h.textContent = 'El link de la opción ' + n + ' debe empezar con https://'; return null; }
+    if (r.precio !== '') {
+      const v = parseFloat(r.precio);
+      if (isNaN(v)) { h.className = 'hint bad'; h.textContent = 'El precio de la opción ' + n + ' debe ser un número.'; return null; }
+      if (v < CONFIG.MONTO_MINIMO) { h.className = 'hint bad'; h.textContent = 'La opción ' + n + ' está por debajo del mínimo de $' + CONFIG.MONTO_MINIMO + ' MXN.'; return null; }
+      if (v > 100000) { h.className = 'hint bad'; h.textContent = 'El precio de la opción ' + n + ' parece un error.'; return null; }
+    }
+  }
+
+  const limpias = llenas.map(r => ({
+    regalo: r.regalo,
+    link: safeUrl(r.link),
+    precio: r.precio === '' ? 0 : parseFloat(r.precio)
+  }));
+  if (!silencioso) {
+    h.className = 'hint ok';
+    h.textContent = limpias.length === 1 ? '1 opción lista.' : limpias.length + ' opciones listas.';
+  }
+  return limpias;
 }
 
 /* ---------- envío ---------- */
@@ -602,23 +730,20 @@ async function onSubmit(e) {
   hideMsg();
 
   const nombre = titleCase($('nombre').value);
-  const regalo = $('regalo').value.trim();
-  const valor = parseFloat($('valor').value);
-  const linkRaw = $('link').value.trim();
   const notas = $('notas').value.trim();
 
   if (!checkNombre()) { $('nombre').focus(); return say('err', 'Escribe tu nombre y apellido.'); }
-  if (!checkRegalo()) { $('regalo').focus(); return say('err', 'Dinos qué regalo te gustaría recibir.'); }
-  if (!checkValor()) { $('valor').focus(); return say('err', 'El regalo debe costar al menos <strong>$' + CONFIG.MONTO_MINIMO + ' MXN</strong>.'); }
-  if (linkRaw && !safeUrl(linkRaw)) { $('link').focus(); return say('err', 'El link debe empezar con <strong>https://</strong> — o déjalo vacío.'); }
+  const regalos = checkRegalos();
+  if (!regalos) return say('err', 'Revisa tus opciones de regalo: ' + $('h-regalos').textContent);
   if (Date.now() > DEADLINE_MS) { setClosed(); return say('err', 'La fecha límite ya pasó.'); }
 
   const existing = ITEMS.find(x => norm(x.nombre) === norm(nombre));
   if (existing && pendingConfirm !== norm(nombre)) {
     pendingConfirm = norm(nombre);
     $('btnLabel').textContent = 'Sí, reemplazar mi registro';
-    return say('err', 'Ya hay un registro a nombre de <strong>' + esc(existing.nombre) +
-      '</strong>, que pidió “' + esc(existing.regalo) + '”.<br>' +
+    const cuantas = (existing.regalos || []).length;
+    return say('err', 'Ya hay un registro a nombre de <strong>' + esc(existing.nombre) + '</strong>, con ' +
+      cuantas + (cuantas === 1 ? ' opción' : ' opciones') + '.<br>' +
       'Si eres tú, presiona el botón otra vez para reemplazarlo. ' +
       'Si es otra persona con tu mismo nombre, agrega tu segundo apellido.');
   }
@@ -629,19 +754,15 @@ async function onSubmit(e) {
   $('btnLabel').innerHTML = '<span class="spin"></span> Guardando…';
 
   try {
-    const res = await apiSave({
-      action: existing ? 'update' : 'register',
-      nombre, regalo, valor, link: safeUrl(linkRaw), notas
-    });
-    say('good', res.updated || existing
-      ? '<strong>Actualizado.</strong> Tu regalo quedó cambiado en la lista.'
-      : '<strong>¡Registrado!</strong> Ya apareces en la lista de abajo. Puedes volver a entrar y cambiarlo hasta el ' + esc(CONFIG.DEADLINE_LABEL) + '.');
-    if (!existing) { $('regalo').value = ''; $('valor').value = ''; $('link').value = ''; $('notas').value = ''; }
-    ['h-regalo', 'h-valor'].forEach(id => { $(id).className = 'hint'; });
-    $('h-valor').textContent = 'Mínimo $' + CONFIG.MONTO_MINIMO + ' MXN';
-    $('h-regalo').textContent = '';
+    const res = await apiSave({ action: existing ? 'update' : 'register', nombre, notas, regalos });
+    say('good', (res.updated || existing)
+      ? '<strong>Actualizado.</strong> ' + (regalos.length === 1
+          ? 'Tu opción quedó guardada.'
+          : 'Tus ' + regalos.length + ' opciones quedaron guardadas.')
+      : '<strong>¡Registrado!</strong> Ya apareces en la lista de abajo. Puedes volver a entrar y cambiar tus opciones hasta el ' + esc(CONFIG.DEADLINE_LABEL) + '.');
+    if (!existing) { resetRows(); $('notas').value = ''; $('h-regalos').className = 'hint'; $('h-regalos').textContent = ''; }
     await loadList(false);
-    document.getElementById('lista').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('lista').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     say('err', 'No se pudo guardar: ' + esc(err.message) + '<br><small>Revisa tu conexión e inténtalo otra vez.</small>');
   } finally {
@@ -655,7 +776,7 @@ async function onSubmit(e) {
 function share() {
   const url = location.href.split('#')[0];
   const txt = '🎁 *Intercambio de Regalos — MonteCristo*\n\n' +
-    'Registra el regalo que te gustaría recibir (mínimo $' + CONFIG.MONTO_MINIMO + ' MXN). ' +
+    'Registra las ideas de regalo que te gustaría recibir (mínimo $' + CONFIG.MONTO_MINIMO + ' MXN cada una). ' +
     'Tienes hasta el ' + CONFIG.DEADLINE_LABEL + ':\n' + url;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
 }
@@ -663,17 +784,19 @@ function share() {
 /* ---------- arranque ---------- */
 $('deadlineNote').innerHTML = 'Cierra el <strong>' + esc(CONFIG.DEADLINE_LABEL) + '</strong>';
 if (DEMO) $('demoTag').classList.add('show');
+addRow(null, false);
 $('form').addEventListener('submit', onSubmit);
+$('addBtn').addEventListener('click', () => addRow(null, true));
 $('nombre').addEventListener('blur', checkNombre);
 $('nombre').addEventListener('input', () => {
+  $('h-nombre').className = 'hint';
+  $('h-nombre').textContent = '';
   if (pendingConfirm !== null) {
     pendingConfirm = null;
     $('btnLabel').textContent = 'Guardar mi regalo';
     hideMsg();
   }
 });
-$('regalo').addEventListener('input', checkRegalo);
-$('valor').addEventListener('input', checkValor);
 $('buscar').addEventListener('input', render);
 $('refreshBtn').addEventListener('click', () => loadList(true));
 $('shareBtn').addEventListener('click', share);
@@ -681,5 +804,6 @@ tick();
 setInterval(tick, 1000);
 loadList(true);
 </script>
+
 </body>
 </html>
