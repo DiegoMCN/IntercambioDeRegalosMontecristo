@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intercambio de Regalos · MonteCristo</title>
+<meta name="claude:search" content="Pagina de registro para un intercambio de regalos de un grupo juvenil: cada persona escribe su nombre y el regalo que le gustaria recibir, con un minimo de 200 pesos mexicanos, y una cuenta regresiva marca la fecha limite. Debajo del formulario se muestra la lista abierta de todos los regalos ya pedidos, con su valor y un link de referencia opcional. Diseno oscuro azul marino y dorado con siluetas de montana. Tambien conocida como lista de deseos, wishlist de intercambio o amigo secreto.">
+<meta name="description" content="Registra el regalo que te gustaría recibir en el intercambio de la Fraternidad Juvenil MonteCristo.">
+<meta name="theme-color" content="#0a1628">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-900:#060e1c; --navy-800:#0a1628; --navy-700:#0f2038; --navy-600:#16304f;
+  --gold:#d4af37; --gold-soft:#e8ca6a; --gold-dim:rgba(212,175,55,.22);
+  --ink:#eef3fb; --ink-dim:#9fb2cd; --ink-faint:#6e82a0;
+  --ok:#4ade80; --bad:#f87171;
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --radius:18px; --shadow:0 18px 50px -12px rgba(0,0,0,.65);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--navy-900); color:var(--ink);
+  min-height:100vh; line-height:1.6; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(90rem 60rem at 12% -10%, #1b3b63 0%, transparent 58%),
+    radial-gradient(70rem 50rem at 95% 8%, #2a2142 0%, transparent 55%),
+    radial-gradient(60rem 40rem at 50% 108%, #123052 0%, transparent 60%),
+    linear-gradient(175deg, var(--navy-800) 0%, var(--navy-900) 70%);
+}
+.ridge{position:fixed;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;line-height:0;opacity:.85}
+.ridge svg{width:100%;height:auto;display:block}
+
+/* ---------- layout ---------- */
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:clamp(34px,6vw,60px) 0}
+
+/* ---------- header ---------- */
+header{padding:clamp(40px,8vw,76px) 0 clamp(20px,4vw,30px);text-align:center;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600;
+  color:var(--gold); border:1px solid var(--gold-dim); border-radius:999px;
+  padding:7px 16px; background:rgba(212,175,55,.07); margin-bottom:22px;
+}
+.eyebrow svg{width:13px;height:13px;flex:0 0 auto}
+h1{
+  font-family:'Cinzel Decorative',Georgia,serif; font-weight:900;
+  font-size:clamp(2.05rem,7.5vw,4rem); line-height:1.04; letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fff 12%,var(--gold-soft) 62%,#a8822a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:14px;
+}
+.tagline{
+  font-family:'Playfair Display',Georgia,serif; font-style:italic;
+  font-size:clamp(1rem,2.9vw,1.3rem); color:var(--ink-dim); max-width:34ch; margin:0 auto;
+}
+
+/* ---------- countdown ---------- */
+.count{display:flex;justify-content:center;gap:clamp(7px,2vw,14px);margin:30px auto 0;flex-wrap:wrap}
+.unit{
+  background:var(--glass); border:1px solid rgba(255,255,255,.08); border-radius:14px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:13px clamp(12px,3.2vw,22px); min-width:clamp(66px,19vw,86px); text-align:center;
+}
+.unit b{
+  display:block; font-family:'Playfair Display',serif; font-weight:700;
+  font-size:clamp(1.5rem,5.6vw,2.2rem); color:#fff; line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+.unit span{display:block;font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px;font-weight:600}
+.deadline-note{text-align:center;margin-top:15px;font-size:.84rem;color:var(--ink-faint)}
+.deadline-note strong{color:var(--gold-soft);font-weight:600}
+
+/* ---------- rules ---------- */
+.rules{
+  display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  margin-top:clamp(28px,5vw,42px);
+}
+.rule{
+  display:flex;gap:13px;align-items:flex-start;text-align:left;
+  background:var(--glass);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);
+  padding:17px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.rule .ic{
+  flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(212,175,55,.12);border:1px solid var(--gold-dim);font-size:1.05rem;
+}
+.rule h3{font-size:.84rem;font-weight:600;letter-spacing:.02em;margin-bottom:3px;color:#fff}
+.rule p{font-size:.79rem;color:var(--ink-dim);line-height:1.5}
+
+/* ---------- card / form ---------- */
+.card{
+  background:linear-gradient(170deg,var(--glass-2),var(--glass));
+  border:1px solid rgba(255,255,255,.09); border-radius:24px;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:var(--shadow); padding:clamp(22px,5vw,38px);
+}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:7px}
+h2{
+  font-family:'Playfair Display',Georgia,serif;font-weight:700;
+  font-size:clamp(1.4rem,4.2vw,1.95rem);color:#fff;letter-spacing:-.01em;
+}
+.sub{font-size:.85rem;color:var(--ink-dim);margin-bottom:26px;max-width:58ch}
+
+.field{margin-bottom:19px}
+.field label{display:block;font-size:.76rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:8px}
+.field label .req{color:var(--gold)}
+.field .opt{text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink-faint);font-size:.73rem}
+input,textarea{
+  width:100%;font-family:inherit;font-size:.97rem;color:var(--ink);
+  background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.12);border-radius:12px;
+  padding:13px 15px;transition:border-color .18s,box-shadow .18s,background .18s;
+}
+textarea{resize:vertical;min-height:84px;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#5b6e8c}
+input:focus,textarea:focus{
+  outline:none;border-color:var(--gold);background:rgba(0,0,0,.36);
+  box-shadow:0 0 0 3px rgba(212,175,55,.14);
+}
+input:disabled,textarea:disabled{opacity:.45;cursor:not-allowed}
+.money{position:relative}
+.money span.cur{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:600;pointer-events:none;font-size:.97rem}
+.money input{padding-left:33px}
+.hint{font-size:.76rem;margin-top:7px;color:var(--ink-faint);display:flex;align-items:center;gap:6px;min-height:19px}
+.hint.ok{color:var(--ok)} .hint.bad{color:var(--bad)}
+.row{display:grid;gap:19px;grid-template-columns:1fr 1fr}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+
+button{font-family:inherit;cursor:pointer;border:none;transition:transform .14s,box-shadow .18s,opacity .18s}
+button:active{transform:translateY(1px)}
+.btn{
+  width:100%;background:linear-gradient(135deg,var(--gold-soft),var(--gold) 55%,#ab8524);
+  color:#2a1f05;font-weight:700;font-size:1rem;letter-spacing:.02em;
+  padding:15px;border-radius:13px;box-shadow:0 10px 26px -10px rgba(212,175,55,.6);
+  display:flex;align-items:center;justify-content:center;gap:9px;margin-top:5px;
+}
+.btn:hover:not(:disabled){box-shadow:0 14px 34px -10px rgba(212,175,55,.75)}
+.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn-ghost{
+  background:transparent;border:1px solid var(--gold-dim);color:var(--gold-soft);
+  font-weight:600;font-size:.85rem;padding:11px 18px;border-radius:11px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost:hover{background:rgba(212,175,55,.09);border-color:var(--gold)}
+
+/* ---------- feedback ---------- */
+.msg{
+  border-radius:13px;padding:14px 16px;font-size:.88rem;margin-top:18px;
+  display:none;align-items:flex-start;gap:11px;line-height:1.5;
+}
+.msg.show{display:flex}
+.msg.good{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.32);color:#bbf7d0}
+.msg.err{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.32);color:#fecaca}
+.msg .mi{flex:0 0 auto;font-size:1rem;line-height:1.4}
+.spin{
+  width:16px;height:16px;border:2px solid rgba(42,31,5,.3);border-top-color:#2a1f05;
+  border-radius:50%;animation:sp .7s linear infinite;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- closed banner ---------- */
+.closed{
+  display:none;background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.3);
+  border-radius:var(--radius);padding:18px 20px;margin-bottom:24px;
+}
+.closed.show{display:block}
+.closed h3{font-family:'Playfair Display',serif;font-size:1.12rem;color:#fecaca;margin-bottom:5px}
+.closed p{font-size:.85rem;color:#f8b4b4;opacity:.9}
+
+/* ---------- list ---------- */
+.list-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.1);
+  border:1px solid var(--gold-dim);border-radius:999px;padding:7px 15px;
+  font-size:.79rem;font-weight:600;color:var(--gold-soft);white-space:nowrap;
+}
+.search{position:relative;flex:1;min-width:190px;max-width:290px}
+.search input{padding:11px 14px 11px 38px;font-size:.89rem;border-radius:11px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--ink-faint);pointer-events:none}
+
+.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}
+.gift{
+  background:var(--glass);border:1px solid rgba(255,255,255,.08);border-radius:16px;
+  padding:17px 18px;display:flex;flex-direction:column;gap:10px;
+  transition:border-color .2s,transform .2s,background .2s;
+}
+.gift:hover{border-color:var(--gold-dim);background:var(--glass-2);transform:translateY(-2px)}
+.gift-top{display:flex;align-items:center;gap:11px}
+.av{
+  flex:0 0 38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  font-family:'Playfair Display',serif;font-weight:700;font-size:1.02rem;color:#2a1f05;
+  background:linear-gradient(140deg,var(--gold-soft),#b8912c);
+}
+.who{min-width:0;flex:1}
+.who b{display:block;font-size:.94rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who i{font-style:normal;font-size:.71rem;color:var(--ink-faint)}
+.gift-body{font-size:.89rem;color:var(--ink);line-height:1.5;word-break:break-word}
+.gift-note{font-size:.78rem;color:var(--ink-dim);line-height:1.45;padding-left:11px;border-left:2px solid var(--gold-dim)}
+.gift-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
+.price{
+  font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--gold-soft);
+  font-variant-numeric:tabular-nums;
+}
+.gift-foot a{
+  font-size:.76rem;color:var(--ink-dim);text-decoration:none;display:inline-flex;align-items:center;gap:5px;
+  border-bottom:1px dashed rgba(159,178,205,.4);padding-bottom:1px;
+}
+.gift-foot a:hover{color:var(--gold-soft);border-color:var(--gold)}
+.empty{text-align:center;padding:46px 20px;color:var(--ink-faint)}
+.empty .big{font-size:2.1rem;display:block;margin-bottom:11px;opacity:.65}
+.empty p{font-size:.88rem}
+.skel{height:132px;border-radius:16px;background:linear-gradient(100deg,var(--glass) 28%,var(--glass-2) 50%,var(--glass) 72%);background-size:220% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-180% 0}}
+
+/* ---------- footer ---------- */
+footer{text-align:center;padding:42px 20px 50px;color:var(--ink-faint);font-size:.78rem}
+footer .mark{font-family:'Cinzel Decorative',serif;color:var(--gold);letter-spacing:.1em;font-size:.84rem;margin-bottom:7px}
+footer .share{margin-bottom:26px}
+.demo-tag{
+  position:fixed;bottom:14px;left:14px;z-index:40;font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:600;background:rgba(212,175,55,.14);
+  border:1px solid var(--gold-dim);color:var(--gold-soft);padding:6px 12px;border-radius:999px;
+  backdrop-filter:blur(8px);display:none;
+}
+.demo-tag.show{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ridge" aria-hidden="true">
+  <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path d="M0,300 L0,196 L128,142 L246,188 L372,96 L470,152 L586,74 L688,138 L812,64 L938,150 L1046,112 L1168,172 L1286,124 L1382,176 L1440,148 L1440,300 Z" fill="#060e1c" opacity=".55"/>
+    <path d="M0,300 L0,238 L142,206 L274,244 L408,178 L534,228 L660,166 L790,222 L916,172 L1048,228 L1176,196 L1308,240 L1440,208 L1440,300 Z" fill="#040a14" opacity=".8"/>
+  </svg>
+</div>
+
+<div class="demo-tag" id="demoTag">Modo demo · sin conexión al Sheet</div>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 L9 7 L13 14 L16 9 L21 20 Z"/></svg>
+      Fraternidad Juvenil MonteCristo
+    </span>
+    <h1>Intercambio<br>de Regalos</h1>
+    <p class="tagline">Dinos qué te gustaría recibir. Así nadie se queda sin idea y nadie repite regalo.</p>
+
+    <div class="count" id="count" role="timer" aria-live="off">
+      <div class="unit"><b id="cd-d">—</b><span>Días</span></div>
+      <div class="unit"><b id="cd-h">—</b><span>Horas</span></div>
+      <div class="unit"><b id="cd-m">—</b><span>Min</span></div>
+      <div class="unit"><b id="cd-s">—</b><span>Seg</span></div>
+    </div>
+    <p class="deadline-note" id="deadlineNote">Cierra el <strong>viernes 11 de diciembre, 11:59 pm</strong></p>
+
+    <div class="rules">
+      <div class="rule">
+        <div class="ic">💰</div>
+        <div><h3>Mínimo $200 MXN</h3><p>El regalo que pidas debe costar al menos doscientos pesos. Puedes pedir algo más caro si quieres.</p></div>
+      </div>
+      <div class="rule">
+        <div class="ic">📅</div>
+        <div><h3>Hasta el viernes</h3><p>Después de la fecha límite el formulario se cierra y la lista queda fija.</p></div>
+      </div>
+      <div class="rule">
+        <div class="ic">👀</div>
+        <div><h3>Lista abierta</h3><p>Todos pueden ver lo que pidió cada quien. Revísala antes de registrar el tuyo.</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="registro">
+  <div class="wrap">
+    <div class="card">
+      <div class="closed" id="closedBanner">
+        <h3>El registro ya cerró</h3>
+        <p>La fecha límite pasó, así que ya no se pueden agregar ni cambiar regalos. Si necesitas una corrección, habla directo con Diego.</p>
+      </div>
+
+      <div class="card-head"><h2>Registra tu regalo</h2></div>
+      <p class="sub">Sé específico: mientras más claro seas, más fácil le haces la vida a quien te regale. Si ya te registraste y quieres cambiar algo, usa el mismo nombre y se actualizará.</p>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="nombre">Tu nombre completo <span class="req">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. María Fernanda Chan" autocomplete="name" maxlength="70" required>
+          <div class="hint" id="h-nombre"></div>
+        </div>
+
+        <div class="field">
+          <label for="regalo">¿Qué regalo te gustaría? <span class="req">*</span></label>
+          <textarea id="regalo" name="regalo" placeholder="Ej. Una Biblia de bolsillo Latinoamericana, o unos audífonos inalámbricos" maxlength="280" required></textarea>
+          <div class="hint" id="h-regalo"></div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="valor">Valor aproximado <span class="req">*</span></label>
+            <div class="money">
+              <span class="cur">$</span>
+              <input type="number" id="valor" name="valor" placeholder="200" min="200" max="100000" step="10" inputmode="numeric" required>
+            </div>
+            <div class="hint" id="h-valor">Mínimo $200 MXN</div>
+          </div>
+          <div class="field">
+            <label for="link">Link de referencia <span class="opt">(opcional)</span></label>
+            <input type="url" id="link" name="link" placeholder="https://..." inputmode="url" maxlength="400">
+            <div class="hint">Un link de Amazon, Mercado Libre, etc. ayuda mucho.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notas">Detalles útiles <span class="opt">(opcional)</span></label>
+          <input type="text" id="notas" name="notas" placeholder="Talla, color, sabor, edición…" maxlength="160">
+          <div class="hint">Talla M, color azul, sin nuez… lo que haga falta para no fallarle.</div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">
+          <span id="btnLabel">Guardar mi regalo</span>
+        </button>
+      </form>
+
+      <div class="msg" id="msg"><span class="mi" id="msgIcon"></span><span id="msgText"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="lista">
+  <div class="wrap">
+    <div class="list-top">
+      <h2>Lo que ya pidieron</h2>
+      <span class="badge" id="countBadge">Cargando…</span>
+    </div>
+    <div class="list-top" style="margin-bottom:18px">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="buscar" placeholder="Buscar por nombre o regalo…" aria-label="Buscar en la lista">
+      </div>
+      <button class="btn-ghost" id="refreshBtn" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        Actualizar
+      </button>
+    </div>
+    <div class="grid" id="grid">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="share">
+    <button class="btn-ghost" id="shareBtn" type="button">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-.93-.35-1.77-1.09-.65-.58-1.09-1.3-1.23-1.55-.12-.25-.01-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.83-.2-.48-.41-.42-.56-.42-.14 0-.31-.02-.47-.02s-.43.06-.66.31c-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.59.19 1.12.16 1.54.1.47-.07 1.45-.59 1.65-1.17.21-.57.21-1.06.14-1.17-.06-.1-.22-.17-.47-.29"/></svg>
+      Compartir por WhatsApp
+    </button>
+  </div>
+  <div class="mark">¡VIVE TU ASCENSO!</div>
+  <div>Fraternidad Juvenil MonteCristo · Parroquia Nuestra Señora de Fátima</div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN — lo único que necesitas editar
+   ============================================================ */
+const CONFIG = {
+  // Pega aquí la URL /exec de tu Google Apps Script.
+  // Si la dejas vacía, la página corre en MODO DEMO (guarda en el navegador).
+  SCRIPT_URL: '',
+
+  // Fecha y hora de cierre. -05:00 = hora de Cancún (no cambia con horario de verano).
+  DEADLINE: '2026-12-11T23:59:59-05:00',
+  DEADLINE_LABEL: 'viernes 11 de diciembre, 11:59 pm',
+
+  MONTO_MINIMO: 200
+};
+/* ============================================================ */
+
+const DEMO = !CONFIG.SCRIPT_URL;
+const DEMO_KEY = 'mc_intercambio_demo_v1';
+const $ = (id) => document.getElementById(id);
+let ITEMS = [];
+let CLOSED = false;
+let sending = false;
+let pendingConfirm = null;
+
+/* ---------- utilidades ---------- */
+const norm = (s) => (s || '').toString().toLowerCase()
+  .normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/\s+/g, ' ').trim();
+
+const esc = (s) => (s == null ? '' : String(s))
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+const money = (n) => '$' + Number(n || 0).toLocaleString('es-MX');
+
+const titleCase = (s) => (s || '').trim().replace(/\s+/g, ' ')
+  .replace(/\S+/g, w => w.length > 2
+    ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
+    : w.toLowerCase());
+
+const initials = (s) => {
+  const p = (s || '?').trim().split(/\s+/).filter(Boolean);
+  return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+};
+
+const safeUrl = (u) => {
+  if (!u) return '';
+  const t = u.trim();
+  return /^https?:\/\//i.test(t) ? t : '';
+};
+
+/* ---------- almacén demo ---------- */
+function demoRead() {
+  try {
+    const raw = localStorage.getItem(DEMO_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) { /* localStorage bloqueado */ }
+  const seed = [
+    { nombre: 'Vanessa Puc', regalo: 'Una taza térmica para el café de la mañana', valor: 320, link: '', notas: 'De preferencia color blanco o negro', fecha: '06/12/2026 19:40' },
+    { nombre: 'Yaír Santos', regalo: 'Un rosario de madera de olivo', valor: 250, link: '', notas: '', fecha: '06/12/2026 21:15' },
+    { nombre: 'Dayana Santos', regalo: 'Audífonos inalámbricos o una libreta bonita de pasta dura', valor: 400, link: '', notas: 'La libreta, de rayas', fecha: '07/12/2026 10:02' }
+  ];
+  try { localStorage.setItem(DEMO_KEY, JSON.stringify(seed)); } catch (e) {}
+  return seed;
+}
+
+function demoSave(p) {
+  const list = demoRead();
+  const i = list.findIndex(x => norm(x.nombre) === norm(p.nombre));
+  const row = {
+    nombre: p.nombre, regalo: p.regalo, valor: p.valor,
+    link: p.link || '', notas: p.notas || '',
+    fecha: (function () {
+      const d = new Date(), z = (n) => String(n).padStart(2, '0');
+      return z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear() +
+             ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
+    })()
+  };
+  if (i >= 0) list[i] = row; else list.push(row);
+  try { localStorage.setItem(DEMO_KEY, JSON.stringify(list)); } catch (e) {}
+  return { ok: true, updated: i >= 0 };
+}
+
+/* ---------- API ---------- */
+async function apiList() {
+  if (DEMO) return demoRead();
+  const r = await fetch(CONFIG.SCRIPT_URL + '?action=list&t=' + Date.now(), { method: 'GET', redirect: 'follow' });
+  if (!r.ok) throw new Error('El servidor respondió ' + r.status);
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.error || 'Error del servidor');
+  return d.items || [];
+}
+
+async function apiSave(payload) {
+  if (DEMO) return demoSave(payload);
+  const r = await fetch(CONFIG.SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // evita el preflight CORS
+    body: JSON.stringify(payload),
+    redirect: 'follow'
+  });
+  if (!r.ok) throw new Error('El servidor respondió ' + r.status);
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.error || 'No se pudo guardar tu registro');
+  return d;
+}
+
+/* ---------- cuenta regresiva ---------- */
+const DEADLINE_MS = new Date(CONFIG.DEADLINE).getTime();
+
+function tick() {
+  const diff = DEADLINE_MS - Date.now();
+  if (diff <= 0) { setClosed(); return; }
+  const s = Math.floor(diff / 1000);
+  $('cd-d').textContent = Math.floor(s / 86400);
+  $('cd-h').textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+  $('cd-m').textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+  $('cd-s').textContent = String(s % 60).padStart(2, '0');
+}
+
+function setClosed() {
+  if (CLOSED) return;
+  CLOSED = true;
+  $('closedBanner').classList.add('show');
+  $('count').style.display = 'none';
+  $('deadlineNote').innerHTML = '<strong>El registro cerró</strong> el ' + esc(CONFIG.DEADLINE_LABEL);
+  ['nombre', 'regalo', 'valor', 'link', 'notas', 'submitBtn'].forEach(id => { $(id).disabled = true; });
+  $('btnLabel').textContent = 'Registro cerrado';
+}
+
+/* ---------- lista ---------- */
+function render() {
+  const q = norm($('buscar').value);
+  const grid = $('grid');
+  const rows = q
+    ? ITEMS.filter(x => norm(x.nombre).includes(q) || norm(x.regalo).includes(q))
+    : ITEMS;
+
+  $('countBadge').textContent = ITEMS.length === 1
+    ? '1 regalo registrado'
+    : ITEMS.length + ' regalos registrados';
+
+  if (!rows.length) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+      '<span class="big">' + (ITEMS.length ? '🔍' : '🎁') + '</span>' +
+      '<p>' + (ITEMS.length
+        ? 'Nadie coincide con esa búsqueda.'
+        : 'Todavía nadie se registra. ¡Sé el primero!') + '</p></div>';
+    return;
+  }
+
+  grid.innerHTML = rows.map(x => {
+    const url = safeUrl(x.link);
+    return '<article class="gift">' +
+      '<div class="gift-top">' +
+        '<div class="av" aria-hidden="true">' + esc(initials(x.nombre)) + '</div>' +
+        '<div class="who"><b>' + esc(x.nombre) + '</b><i>' + esc(x.fecha || '') + '</i></div>' +
+      '</div>' +
+      '<p class="gift-body">' + esc(x.regalo) + '</p>' +
+      (x.notas ? '<p class="gift-note">' + esc(x.notas) + '</p>' : '') +
+      '<div class="gift-foot">' +
+        '<span class="price">' + money(x.valor) + '</span>' +
+        (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Ver referencia ↗</a>' : '') +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+async function loadList(showSkeleton) {
+  if (showSkeleton) $('grid').innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  try {
+    const items = await apiList();
+    ITEMS = items.slice().reverse(); // más recientes primero
+    render();
+  } catch (e) {
+    $('countBadge').textContent = 'Sin conexión';
+    $('grid').innerHTML = '<div class="empty" style="grid-column:1/-1">' +
+      '<span class="big">⚠️</span><p>No se pudo cargar la lista.<br>' + esc(e.message) + '</p></div>';
+  }
+}
+
+/* ---------- mensajes ---------- */
+function say(kind, text) {
+  const m = $('msg');
+  m.className = 'msg show ' + (kind === 'good' ? 'good' : 'err');
+  $('msgIcon').textContent = kind === 'good' ? '✅' : '⚠️';
+  $('msgText').innerHTML = text;
+  if (kind !== 'good') m.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function hideMsg() { $('msg').className = 'msg'; }
+
+/* ---------- validación en vivo ---------- */
+function checkValor() {
+  const v = parseFloat($('valor').value);
+  const h = $('h-valor');
+  if (!$('valor').value) { h.className = 'hint'; h.textContent = 'Mínimo $' + CONFIG.MONTO_MINIMO + ' MXN'; return false; }
+  if (isNaN(v)) { h.className = 'hint bad'; h.textContent = 'Escribe solo números.'; return false; }
+  if (v < CONFIG.MONTO_MINIMO) { h.className = 'hint bad'; h.textContent = 'Debe ser al menos $' + CONFIG.MONTO_MINIMO + ' MXN.'; return false; }
+  h.className = 'hint ok'; h.textContent = money(v) + ' — perfecto.';
+  return true;
+}
+
+function checkNombre() {
+  const n = $('nombre').value.trim();
+  const h = $('h-nombre');
+  if (!n) { h.className = 'hint'; h.textContent = ''; return false; }
+  if (n.length < 3 || !/\s/.test(n)) {
+    h.className = 'hint bad';
+    h.textContent = 'Pon tu nombre y apellido para que no haya confusiones.';
+    return false;
+  }
+  const dup = ITEMS.find(x => norm(x.nombre) === norm(n));
+  if (dup) { h.className = 'hint ok'; h.textContent = 'Ya tienes un registro — al guardar lo actualizarás.'; }
+  else { h.className = 'hint ok'; h.textContent = '¡Listo!'; }
+  return true;
+}
+
+function checkRegalo() {
+  const g = $('regalo').value.trim();
+  const h = $('h-regalo');
+  if (!g) { h.className = 'hint'; h.textContent = ''; return false; }
+  if (g.length < 4) { h.className = 'hint bad'; h.textContent = 'Describe un poco más tu regalo.'; return false; }
+  h.className = 'hint'; h.textContent = (280 - g.length) + ' caracteres disponibles';
+  return true;
+}
+
+/* ---------- envío ---------- */
+async function onSubmit(e) {
+  e.preventDefault();
+  if (sending || CLOSED) return;
+  hideMsg();
+
+  const nombre = titleCase($('nombre').value);
+  const regalo = $('regalo').value.trim();
+  const valor = parseFloat($('valor').value);
+  const linkRaw = $('link').value.trim();
+  const notas = $('notas').value.trim();
+
+  if (!checkNombre()) { $('nombre').focus(); return say('err', 'Escribe tu nombre y apellido.'); }
+  if (!checkRegalo()) { $('regalo').focus(); return say('err', 'Dinos qué regalo te gustaría recibir.'); }
+  if (!checkValor()) { $('valor').focus(); return say('err', 'El regalo debe costar al menos <strong>$' + CONFIG.MONTO_MINIMO + ' MXN</strong>.'); }
+  if (linkRaw && !safeUrl(linkRaw)) { $('link').focus(); return say('err', 'El link debe empezar con <strong>https://</strong> — o déjalo vacío.'); }
+  if (Date.now() > DEADLINE_MS) { setClosed(); return say('err', 'La fecha límite ya pasó.'); }
+
+  const existing = ITEMS.find(x => norm(x.nombre) === norm(nombre));
+  if (existing && pendingConfirm !== norm(nombre)) {
+    pendingConfirm = norm(nombre);
+    $('btnLabel').textContent = 'Sí, reemplazar mi registro';
+    return say('err', 'Ya hay un registro a nombre de <strong>' + esc(existing.nombre) +
+      '</strong>, que pidió “' + esc(existing.regalo) + '”.<br>' +
+      'Si eres tú, presiona el botón otra vez para reemplazarlo. ' +
+      'Si es otra persona con tu mismo nombre, agrega tu segundo apellido.');
+  }
+  pendingConfirm = null;
+
+  sending = true;
+  $('submitBtn').disabled = true;
+  $('btnLabel').innerHTML = '<span class="spin"></span> Guardando…';
+
+  try {
+    const res = await apiSave({
+      action: existing ? 'update' : 'register',
+      nombre, regalo, valor, link: safeUrl(linkRaw), notas
+    });
+    say('good', res.updated || existing
+      ? '<strong>Actualizado.</strong> Tu regalo quedó cambiado en la lista.'
+      : '<strong>¡Registrado!</strong> Ya apareces en la lista de abajo. Puedes volver a entrar y cambiarlo hasta el ' + esc(CONFIG.DEADLINE_LABEL) + '.');
+    if (!existing) { $('regalo').value = ''; $('valor').value = ''; $('link').value = ''; $('notas').value = ''; }
+    ['h-regalo', 'h-valor'].forEach(id => { $(id).className = 'hint'; });
+    $('h-valor').textContent = 'Mínimo $' + CONFIG.MONTO_MINIMO + ' MXN';
+    $('h-regalo').textContent = '';
+    await loadList(false);
+    document.getElementById('lista').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    say('err', 'No se pudo guardar: ' + esc(err.message) + '<br><small>Revisa tu conexión e inténtalo otra vez.</small>');
+  } finally {
+    sending = false;
+    $('submitBtn').disabled = CLOSED;
+    $('btnLabel').textContent = CLOSED ? 'Registro cerrado' : 'Guardar mi regalo';
+  }
+}
+
+/* ---------- compartir ---------- */
+function share() {
+  const url = location.href.split('#')[0];
+  const txt = '🎁 *Intercambio de Regalos — MonteCristo*\n\n' +
+    'Registra el regalo que te gustaría recibir (mínimo $' + CONFIG.MONTO_MINIMO + ' MXN). ' +
+    'Tienes hasta el ' + CONFIG.DEADLINE_LABEL + ':\n' + url;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+}
+
+/* ---------- arranque ---------- */
+$('deadlineNote').innerHTML = 'Cierra el <strong>' + esc(CONFIG.DEADLINE_LABEL) + '</strong>';
+if (DEMO) $('demoTag').classList.add('show');
+$('form').addEventListener('submit', onSubmit);
+$('nombre').addEventListener('blur', checkNombre);
+$('nombre').addEventListener('input', () => {
+  if (pendingConfirm !== null) {
+    pendingConfirm = null;
+    $('btnLabel').textContent = 'Guardar mi regalo';
+    hideMsg();
+  }
+});
+$('regalo').addEventListener('input', checkRegalo);
+$('valor').addEventListener('input', checkValor);
+$('buscar').addEventListener('input', render);
+$('refreshBtn').addEventListener('click', () => loadList(true));
+$('shareBtn').addEventListener('click', share);
+tick();
+setInterval(tick, 1000);
+loadList(true);
+</script>
+</body>
+</html>
