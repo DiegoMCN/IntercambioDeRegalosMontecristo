@@ -259,6 +259,22 @@ button:active{transform:translateY(1px)}
   border-bottom:1px dashed rgba(159,178,205,.38);padding-bottom:1px;
 }
 .ometa a:hover{color:var(--gold-soft);border-color:var(--gold)}
+
+/* editar un registro existente */
+.edit-btn{
+  background:transparent;border:1px solid rgba(212,175,55,.3);color:var(--gold-soft);
+  font-size:.72rem;font-weight:600;letter-spacing:.03em;padding:5px 12px;
+  border-radius:9px;flex:0 0 auto;align-self:flex-start;
+}
+.edit-btn:hover{background:rgba(212,175,55,.11);border-color:var(--gold)}
+.edit-banner{
+  display:none;background:rgba(212,175,55,.09);border:1px solid var(--gold-dim);
+  border-radius:var(--radius);padding:15px 17px;margin-bottom:23px;
+  align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;
+}
+.edit-banner.show{display:flex}
+.edit-banner p{font-size:.86rem;color:var(--ink);line-height:1.5;flex:1;min-width:200px}
+.edit-banner b{color:var(--gold-soft)}
 .empty{text-align:center;padding:46px 20px;color:var(--ink-faint)}
 .empty .big{font-size:2.1rem;display:block;margin-bottom:11px;opacity:.65}
 .empty p{font-size:.88rem}
@@ -305,7 +321,7 @@ footer .share{margin-bottom:26px}
       <div class="unit"><b id="cd-m">—</b><span>Min</span></div>
       <div class="unit"><b id="cd-s">—</b><span>Seg</span></div>
     </div>
-    <p class="deadline-note" id="deadlineNote">Cierra el <strong>jueves 17 de diciembre, 11:59 pm</strong></p>
+    <p class="deadline-note" id="deadlineNote">Cierra el <strong>domingo 20 de diciembre, 11:00 pm</strong></p>
 
     <div class="rules">
       <div class="rule">
@@ -314,7 +330,7 @@ footer .share{margin-bottom:26px}
       </div>
       <div class="rule">
         <div class="ic">📅</div>
-        <div><h3>Hasta el jueves</h3><p>Después de la fecha límite el formulario se cierra y la lista queda fija.</p></div>
+        <div><h3>Hasta el domingo</h3><p>Después de la fecha límite el formulario se cierra y la lista queda fija.</p></div>
       </div>
       <div class="rule">
         <div class="ic">👀</div>
@@ -332,8 +348,13 @@ footer .share{margin-bottom:26px}
         <p>La fecha límite pasó, así que ya no se pueden agregar ni cambiar regalos. Si necesitas una corrección, habla directo con Diego.</p>
       </div>
 
+      <div class="edit-banner" id="editBanner">
+        <p>Estás editando el registro de <b id="editWho"></b>. Ya cargamos todo lo que tenía: cambia solo lo que quieras y guarda.</p>
+        <button type="button" class="btn-ghost" id="cancelEdit">Cancelar</button>
+      </div>
+
       <div class="card-head"><h2>Registra tu regalo</h2></div>
-      <p class="sub">Sé específico y da varias opciones. Si ya te registraste y quieres cambiar algo, entra con el mismo nombre y se actualizará.</p>
+      <p class="sub">Sé específico y da varias opciones. Si ya te registraste y quieres cambiar algo, usa el botón <strong>Editar</strong> de tu tarjeta en la lista de abajo: ahí se carga todo lo que tenías y no pierdes nada.</p>
 
       <form id="form" novalidate>
         <div class="field">
@@ -409,8 +430,8 @@ const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzF4VNtBKR3AOdzV2nK9gWdNUp__GT7FMmnHHMh9e972SVhJO4t5Nov7HDv6-vswyYyXw/exec',
 
   // Fecha y hora de cierre. -05:00 = hora de Cancún (no cambia con horario de verano).
-  DEADLINE: '2026-12-17T23:59:59-05:00',
-  DEADLINE_LABEL: 'jueves 17 de diciembre, 11:59 pm',
+  DEADLINE: '2026-12-20T23:00:00-05:00',
+  DEADLINE_LABEL: 'domingo 20 de diciembre, 11:00 pm',
 
   MONTO_MINIMO: 200,   // solo se valida cuando sí escriben un precio
   MAX_OPCIONES: 20     // tope técnico anti-spam; nadie debería acercarse
@@ -424,6 +445,7 @@ let ITEMS = [];
 let CLOSED = false;
 let sending = false;
 let pendingConfirm = null;
+let editando = null;   // { clave, nombre } del registro que se está editando
 
 /* ---------- utilidades ---------- */
 const norm = (s) => (s || '').toString().toLowerCase()
@@ -601,6 +623,7 @@ function setClosed() {
   ['nombre', 'notas', 'submitBtn', 'addBtn'].forEach(id => { $(id).disabled = true; });
   $('regalos').querySelectorAll('input,textarea,button').forEach(el => { el.disabled = true; });
   $('btnLabel').textContent = 'Registro cerrado';
+  if (ITEMS.length) render();   // quita los botones de Editar
 }
 
 /* ---------- lista ---------- */
@@ -634,15 +657,54 @@ function render() {
       return '<li>' + esc(g.regalo) + meta + '</li>';
     }).join('');
 
+    const btn = CLOSED ? '' :
+      '<button type="button" class="edit-btn" data-k="' + esc(norm(x.nombre)) + '">Editar</button>';
+
     return '<article class="gift">' +
       '<div class="gift-top">' +
         '<div class="av" aria-hidden="true">' + esc(initials(x.nombre)) + '</div>' +
         '<div class="who"><b>' + esc(x.nombre) + '</b><i>' + esc(x.fecha || '') + '</i></div>' +
+        btn +
       '</div>' +
       '<ol class="opts">' + opts + '</ol>' +
       (x.notas ? '<p class="gift-note">' + esc(x.notas) + '</p>' : '') +
     '</article>';
   }).join('');
+}
+
+/* ---------- editar un registro existente ---------- */
+function cargarRegistro(clave) {
+  const x = ITEMS.find(i => norm(i.nombre) === clave);
+  if (!x) return;
+  if (CLOSED) return say('err', 'El registro ya cerró; ya no se puede editar.');
+
+  editando = { clave: clave, nombre: x.nombre };
+  $('nombre').value = x.nombre;
+  $('notas').value = x.notas || '';
+  $('regalos').innerHTML = '';
+  (x.regalos || []).forEach(g => addRow(g, false));
+  if (!$('regalos').children.length) addRow(null, false);
+  renumber();
+
+  $('editWho').textContent = x.nombre;
+  $('editBanner').classList.add('show');
+  $('btnLabel').textContent = 'Actualizar mi registro';
+  pendingConfirm = null;
+  hideMsg();
+  $('h-nombre').className = 'hint'; $('h-nombre').textContent = '';
+  checkRegalos();
+  $('registro').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function salirEdicion() {
+  editando = null;
+  $('editBanner').classList.remove('show');
+  $('nombre').value = '';
+  $('notas').value = '';
+  resetRows();
+  $('btnLabel').textContent = CLOSED ? 'Registro cerrado' : 'Guardar mi regalo';
+  $('h-nombre').className = 'hint'; $('h-nombre').textContent = '';
+  $('h-regalos').className = 'hint'; $('h-regalos').textContent = '';
 }
 
 async function loadList(showSkeleton) {
@@ -738,13 +800,15 @@ async function onSubmit(e) {
   if (Date.now() > DEADLINE_MS) { setClosed(); return say('err', 'La fecha límite ya pasó.'); }
 
   const existing = ITEMS.find(x => norm(x.nombre) === norm(nombre));
-  if (existing && pendingConfirm !== norm(nombre)) {
+  // si entró por el botón "Editar" ya sabe lo que está haciendo: no se le pide confirmar otra vez
+  if (!editando && existing && pendingConfirm !== norm(nombre)) {
     pendingConfirm = norm(nombre);
     $('btnLabel').textContent = 'Sí, reemplazar mi registro';
     const cuantas = (existing.regalos || []).length;
     return say('err', 'Ya hay un registro a nombre de <strong>' + esc(existing.nombre) + '</strong>, con ' +
       cuantas + (cuantas === 1 ? ' opción' : ' opciones') + '.<br>' +
-      'Si eres tú, presiona el botón otra vez para reemplazarlo. ' +
+      'Para cambiar algo sin perder lo demás, mejor usa el botón <strong>Editar</strong> de su tarjeta, abajo.<br>' +
+      'Si de plano quieres reemplazar todo con lo que escribiste aquí, presiona el botón otra vez. ' +
       'Si es otra persona con tu mismo nombre, agrega tu segundo apellido.');
   }
   pendingConfirm = null;
@@ -754,13 +818,18 @@ async function onSubmit(e) {
   $('btnLabel').innerHTML = '<span class="spin"></span> Guardando…';
 
   try {
-    const res = await apiSave({ action: existing ? 'update' : 'register', nombre, notas, regalos });
+    const carga = { action: (editando || existing) ? 'update' : 'register', nombre, notas, regalos };
+    if (editando && norm(editando.nombre) !== norm(nombre)) carga.nombreAnterior = editando.nombre;
+
+    const res = await apiSave(carga);
+    const eraEdicion = !!editando;
+    if (eraEdicion) salirEdicion();
     say('good', (res.updated || existing)
       ? '<strong>Actualizado.</strong> ' + (regalos.length === 1
           ? 'Tu opción quedó guardada.'
           : 'Tus ' + regalos.length + ' opciones quedaron guardadas.')
       : '<strong>¡Registrado!</strong> Ya apareces en la lista de abajo. Puedes volver a entrar y cambiar tus opciones hasta el ' + esc(CONFIG.DEADLINE_LABEL) + '.');
-    if (!existing) { resetRows(); $('notas').value = ''; $('h-regalos').className = 'hint'; $('h-regalos').textContent = ''; }
+    if (!existing && !eraEdicion) { resetRows(); $('notas').value = ''; $('h-regalos').className = 'hint'; $('h-regalos').textContent = ''; }
     await loadList(false);
     $('lista').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
@@ -768,7 +837,9 @@ async function onSubmit(e) {
   } finally {
     sending = false;
     $('submitBtn').disabled = CLOSED;
-    $('btnLabel').textContent = CLOSED ? 'Registro cerrado' : 'Guardar mi regalo';
+    $('btnLabel').textContent = CLOSED ? 'Registro cerrado'
+                              : editando ? 'Actualizar mi registro'
+                              : 'Guardar mi regalo';
   }
 }
 
@@ -788,6 +859,11 @@ addRow(null, false);
 $('form').addEventListener('submit', onSubmit);
 $('addBtn').addEventListener('click', () => addRow(null, true));
 $('nombre').addEventListener('blur', checkNombre);
+$('grid').addEventListener('click', (e) => {
+  const b = e.target.closest('.edit-btn');
+  if (b) cargarRegistro(b.dataset.k);
+});
+$('cancelEdit').addEventListener('click', () => { salirEdicion(); hideMsg(); });
 $('nombre').addEventListener('input', () => {
   $('h-nombre').className = 'hint';
   $('h-nombre').textContent = '';
